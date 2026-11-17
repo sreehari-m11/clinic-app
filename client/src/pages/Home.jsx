@@ -19,7 +19,7 @@ function Home() {
     return (
         <div>
             <div className="flex gap-4 p-8 flex-wrap justify-center">
-                {doctors.map((doctor) => <DoctorCard key={doctor.id} doctor={doctor} />)}
+                {doctors.map((doctor) => <DoctorCard key={doctor._id} doctor={doctor} />)}
             </div>
         </div>
     )

@@ -29,7 +29,7 @@ export default function DoctorsList() {
             <h1 className="text-4xl font-medium">{department} doctors from {district}</h1>
             {doctors.length ?
                 <div className="flex flex-wrap gap-4 py-8">
-                    {doctors.map((doctor) => <DoctorCard key={doctor.id} doctor={doctor} />)}
+                    {doctors.map((doctor) => <DoctorCard key={doctor._id} doctor={doctor} />)}
                 </div> :
                 loading === true ? <p className="text-2xl mt-8 text-slate-600">Loading...</p> : <p className="text-2xl mt-8 text-slate-600">No doctors found</p>}
 
