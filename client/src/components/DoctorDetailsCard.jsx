@@ -42,7 +42,7 @@ export default function DoctorDetailsCard({ doctor }) {
             </div>
 
             <div className="w-1/2 bg-gray-100 p-6 rounded-xl">
-                <TokenPicker totalTokens={doctor.totalTokens} />
+                <TokenPicker doctorId={doctor._id} />
             </div>
         </div>
     )

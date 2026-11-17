@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import DoctorCard from "../components/DoctorCard";
+import Loading from "../components/Loading";
 
 export default function DoctorsList() {
     const { district, department } = useParams();
@@ -31,7 +32,7 @@ export default function DoctorsList() {
                 <div className="flex flex-wrap gap-4 py-8">
                     {doctors.map((doctor) => <DoctorCard key={doctor._id} doctor={doctor} />)}
                 </div> :
-                loading === true ? <p className="text-2xl mt-8 text-slate-600">Loading...</p> : <p className="text-2xl mt-8 text-slate-600">No doctors found</p>}
+                loading === true ? <Loading /> : <p className="text-2xl mt-8 text-slate-600">No doctors found</p>}
 
         </div>
     )

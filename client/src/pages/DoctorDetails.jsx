@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import DoctorDetailsCard from "../components/DoctorDetailsCard";
+import Loading from "../components/Loading";
 
 export default function DoctorDetails() {
     const { id } = useParams();
@@ -32,7 +33,7 @@ export default function DoctorDetails() {
 
     return (
         <div>
-            {loading === true ? <p>Loading...</p> : !doctor ? <p> {error}</p> : <DoctorDetailsCard doctor={doctor} />
+            {loading === true ? <Loading /> : !doctor ? <p> {error}</p> : <DoctorDetailsCard doctor={doctor} />
             }
         </div >
     )
