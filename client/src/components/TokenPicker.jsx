@@ -29,14 +29,18 @@ export default function TokenPicker({ doctorId }) {
         setSelectedToken(null);
         setLoading(true);
         fetch(`http://localhost:5000/api/doctors/${doctorId}/tokens?date=${date}`)
-            .then((result) => {
-                return result.json();
+            .then((res) => {
+                if (!res.ok) {
+                    throw new Error("Doctor not found!");
+                }
+                return res.json();
             })
             .then((data) => {
                 setLoading(false);
                 setTokens(data);
             })
             .catch(err => {
+                setLoading(false)
                 console.log(err);
             })
     }, [doctorId, date])
